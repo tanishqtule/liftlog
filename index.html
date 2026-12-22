@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8322a">
+  <title>liftlog: training log with progression suggestions</title>
+  <meta name="description" content="Log workouts on your phone, get double-progression suggestions, track records, weekly volume and body-weight trend. Works offline; data stays on your device.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>liftlog</h1>
+    <div class="timer" id="timer" hidden><span id="timer-left"></span><button type="button" id="timer-stop" aria-label="Stop rest timer">Stop</button></div>
+  </header>
+
+  <main>
+    <section id="tab-today" class="tab" aria-labelledby="t-today">
+      <h2 id="t-today" class="visually-hidden">Today's session</h2>
+      <div class="session-head">
+        <label>Date <input type="date" id="s-date"></label>
+        <label>Session <select id="s-kind"></select></label>
+        <label>Minutes <input id="s-min" inputmode="numeric" placeholder="90"></label>
+      </div>
+      <div id="entries"></div>
+      <div class="add-ex">
+        <select id="pick" aria-label="Exercise to add"></select>
+        <button type="button" id="add-ex">Add exercise</button>
+      </div>
+      <div class="rest">
+        <span>Rest timer</span>
+        <button type="button" data-rest="90">1:30</button>
+        <button type="button" data-rest="120">2:00</button>
+        <button type="button" data-rest="180">3:00</button>
+      </div>
+      <button type="button" id="finish" class="primary wide">Save session</button>
+      <p id="saved" class="saved" role="status"></p>
+    </section>
+
+    <section id="tab-history" class="tab" hidden aria-labelledby="t-history">
+      <h2 id="t-history">History</h2>
+      <ol id="history" class="history"></ol>
+    </section>
+
+    <section id="tab-progress" class="tab" hidden aria-labelledby="t-progress">
+      <h2 id="t-progress">Progress</h2>
+      <label>Exercise <select id="p-ex"></select></label>
+      <canvas id="p-chart" height="190" aria-label="Estimated one-rep max over time"></canvas>
+      <p class="caption">Estimated one-rep max per session (Epley formula; sets over 12 reps aren't estimated).</p>
+      <dl id="p-records" class="records"></dl>
+      <h3>This week</h3>
+      <div id="p-week"></div>
+      <h3>Plates for a barbell</h3>
+      <label>Total weight (20 kg bar) <input id="p-plates-in" inputmode="decimal" placeholder="e.g. 82.5"></label>
+      <p id="p-plates"></p>
+    </section>
+
+    <section id="tab-body" class="tab" hidden aria-labelledby="t-body">
+      <h2 id="t-body">Body weight</h2>
+      <div class="weigh">
+        <input type="date" id="w-date" aria-label="Date">
+        <input id="w-kg" inputmode="decimal" placeholder="kg" aria-label="Weight in kg">
+        <button type="button" id="w-add">Add</button>
+      </div>
+      <canvas id="w-chart" height="190" aria-label="Body weight with 7-day average"></canvas>
+      <p class="caption">Dots are weigh-ins; the line is the 7-day average. Daily weight moves with water and food, so watch the line.</p>
+      <p id="w-rate" class="rate"></p>
+      <ol id="w-list" class="wlist"></ol>
+    </section>
+
+    <section id="tab-more" class="tab" hidden aria-labelledby="t-more">
+      <h2 id="t-more">Exercises and data</h2>
+      <h3>Add an exercise</h3>
+      <div class="new-ex">
+        <input id="n-name" placeholder="Name">
+        <select id="n-muscle" aria-label="Muscle group"></select>
+        <label>Smallest jump (kg) <input id="n-inc" inputmode="decimal" value="2.5"></label>
+        <label>Rep range <span class="range"><input id="n-lo" inputmode="numeric" value="8" aria-label="Lowest reps">to<input id="n-hi" inputmode="numeric" value="12" aria-label="Highest reps"></span></label>
+        <button type="button" id="n-add">Add exercise</button>
+        <p id="n-err" class="err" role="alert"></p>
+      </div>
+      <h3>Your data</h3>
+      <p class="caption">Everything is stored on this device only. Save a backup now and then.</p>
+      <div class="data">
+        <button type="button" id="backup">Save a backup file</button>
+        <label class="file">Load a backup file<input type="file" id="restore" accept="application/json"></label>
+      </div>
+      <p class="caption">A project by Tanishq; most of the code was written with Claude (Anthropic). MIT licensed. Suggestions follow a simple rule of thumb and aren't medical or coaching advice.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" data-tab="today" aria-current="page">Today</button>
+    <button type="button" data-tab="history">History</button>
+    <button type="button" data-tab="progress">Progress</button>
+    <button type="button" data-tab="body">Body</button>
+    <button type="button" data-tab="more">More</button>
+  </nav>
+
+  <script src="lift.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

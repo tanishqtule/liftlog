@@ -1,0 +1,10 @@
+{
+  "name": "liftlog",
+  "short_name": "liftlog",
+  "description": "Training log with progression suggestions",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e3e4e1",
+  "theme_color": "#c8322a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

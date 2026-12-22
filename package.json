@@ -1,0 +1,10 @@
+{
+  "name": "liftlog",
+  "version": "1.0.0",
+  "description": "Gym training log with progression suggestions, records, volume and body-weight trend",
+  "license": "MIT",
+  "author": "Tanishq",
+  "private": true,
+  "scripts": { "test": "node --test", "check": "node --check lift.js && node --check app.js" },
+  "devDependencies": { "playwright": "^1.63.0" }
+}
